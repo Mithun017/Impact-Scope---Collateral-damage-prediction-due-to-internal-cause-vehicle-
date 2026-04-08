@@ -1,0 +1,9 @@
+Date,Location,Accidents,Fatalities,Injuries
+Year,Total number of road accidents,Change,Total number of persons killed,Change
+2015,"501,423",,"146,133",
+2016,"480,652",-4.14,"150,785",3.18
+2017,"464,910",-3.28,"147,913",-1.90
+2018,"467,044",0.46,"151,417",2.37
+2019,"449,002",-3.86,"151,113",-0.20
+Total in last five years,"2,363,031",,"747,361",
+Average,"472,606",,"149,472",

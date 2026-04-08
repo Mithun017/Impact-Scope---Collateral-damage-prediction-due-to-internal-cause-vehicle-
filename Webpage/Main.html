@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImpactScope: Collateral Damage Command Center</title>
+    <!-- Modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background glowing shapes for glassmorphism effect -->
+    <div class="bg-shape bg-cyan"></div>
+    <div class="bg-shape bg-purple"></div>
+
+    <div class="app-container">
+        <!-- GLOBAL HEADER -->
+        <header class="glass-panel main-header">
+            <div class="brand">
+                <div class="icon-pulse">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <div>
+                    <h1>Impact<span>Scope</span></h1>
+                    <p>Collateral Damage & predictive Maintenance Command Center</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <span class="live-dot"></span> LIVE TELEMETRY STREAM
+            </div>
+        </header>
+
+        <!-- DASHBOARD GRID -->
+        <main class="bento-grid">
+            
+            <!-- LIVE IOT TELEMETRY -->
+            <section class="glass-panel card telemetry">
+                <div class="card-header">
+                    <h2>Live Hardware Telemetry</h2>
+                    <span class="chip">IoT Sync</span>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-box" id="box-temp">
+                        <span class="label">Engine Temp</span>
+                        <h3 id="val-temp">--°C</h3>
+                        <p class="limit">Crit Threshold: 50.7°C</p>
+                    </div>
+                    <div class="metric-box box-normal" id="box-fuel">
+                        <span class="label">Fuel Level</span>
+                        <h3 id="val-fuel">--%</h3>
+                        <p class="limit">Nominal</p>
+                    </div>
+                    <div class="metric-box box-normal" id="box-battery">
+                        <span class="label">Battery Health</span>
+                        <h3 id="val-battery">--%</h3>
+                        <p class="limit">Nominal</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RISK GAUGE -->
+            <section class="glass-panel card risk-tracker">
+                <div class="card-header">
+                    <h2>Collateral Risk Level</h2>
+                    <span class="chip warning">ML Model</span>
+                </div>
+                <div class="risk-display">
+                    <div class="risk-circle" id="risk-circle">
+                        <span id="risk-text">LOW</span>
+                    </div>
+                    <p class="subtitle" id="incident-text">0 total incidents recorded (30d)</p>
+                </div>
+            </section>
+
+            <!-- AI ALERTS FEED -->
+            <section class="glass-panel card alerts-feed">
+                <div class="card-header">
+                    <h2>Predictive AI Alerts</h2>
+                    <span class="chip">Real-time</span>
+                </div>
+                <ul class="alert-list" id="ai-alerts">
+                    <!-- Javascript will populate alerts here -->
+                </ul>
+            </section>
+
+            <!-- ACCIDENT PREDICTION TRENDS -->
+            <section class="glass-panel card chart-wide">
+                <div class="card-header">
+                    <h2>Accident Prediction & Historical Trends</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="accidentTrendChart"></canvas>
+                </div>
+            </section>
+
+            <!-- IMPACT SPEED VS INCIDENT CORRELATION -->
+            <section class="glass-panel card chart-wide">
+                <div class="card-header">
+                    <h2>Speed Before Impact Analysis (km/h)</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="impactSpeedChart"></canvas>
+                </div>
+            </section>
+
+            <!-- ACOUSTIC ANOMALY DETECTION -->
+            <section class="glass-panel card acoustic-module">
+                <div class="card-header">
+                    <h2>Acoustic Anomaly Detection</h2>
+                    <span class="chip">Audio ML</span>
+                </div>
+                <div class="audio-visualizer" id="audio-eq"></div>
+                <p class="subtitle" id="acoustic-status" style="margin-top:1rem; text-align:center;">Monitoring engine harmonics...</p>
+            </section>
+
+            <!-- DIGITAL TWIN DAMAGE RADAR -->
+            <section class="glass-panel card twin-module">
+                <div class="card-header">
+                    <h2>Digital Twin Impact Zones</h2>
+                    <span class="chip">3D Mesh</span>
+                </div>
+                <div class="chart-container" style="height:200px;">
+                    <canvas id="digitalTwinChart"></canvas>
+                </div>
+            </section>
+
+            <!-- FINANCIAL IMPACT -->
+            <section class="glass-panel card financial-module">
+                <div class="card-header">
+                    <h2>Collateral Cost Prediction</h2>
+                    <span class="chip warning">Financial</span>
+                </div>
+                <div class="fin-grid">
+                    <div class="fin-box">
+                        <span>Predicted Downtime</span>
+                        <h3 id="fin-downtime">0 Hrs</h3>
+                    </div>
+                    <div class="fin-box">
+                        <span>Estimated Repair Cost</span>
+                        <h3 class="cost" id="fin-cost">₹ 0</h3>
+                    </div>
+                    <div class="fin-box">
+                        <span>Predictive Savings</span>
+                        <h3 class="savings" id="fin-savings" style="color:var(--success-green);">₹ 0</h3>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
