@@ -3,7 +3,7 @@ import math
 import serial
 import requests
 try:
-    import smbus2 as smbus # SMBus for I2C communication with MPU6050
+    import smbus2 as smbus # type: ignore # SMBus for I2C communication with MPU6050
 except ImportError:
     print("Warning: smbus2 not found. Run 'pip install smbus2' if on a Raspberry Pi.")
 
