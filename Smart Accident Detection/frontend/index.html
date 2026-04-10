@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Accident Detection Command Center</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <h1><span class="pulse"></span> ImpactScope | Intelligent Safety Command Center</h1>
+            <div id="status-label" class="status-normal">ALL SYSTEMS NOMINAL</div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="bento-grid">
+            
+            <!-- Map Module -->
+            <div class="grid-item map-container glass-panel">
+                <h2>Live Fleet Location</h2>
+                <div id="map"></div>
+                <div class="coord-display" id="coord-display">LAT: -- | LON: --</div>
+            </div>
+
+            <!-- Telemetry Stack -->
+            <div class="telemetry-stack">
+                <!-- Telemetry 1: Speed, Temp, etc -->
+                <div class="grid-item glass-panel telemetry-panel">
+                    <h2>Live Telemetry</h2>
+                    <div class="meters">
+                        <div class="meter">
+                            <span class="meter-title">Speed</span>
+                            <span class="meter-value" id="speed-val">-- km/h</span>
+                        </div>
+                        <div class="meter">
+                            <span class="meter-title">Temperature</span>
+                            <span class="meter-value" id="temp-val">-- °C</span>
+                        </div>
+                        <div class="meter">
+                            <span class="meter-title">Impact-X</span>
+                            <span class="meter-value" id="gx-val">-- G</span>
+                        </div>
+                        <div class="meter">
+                            <span class="meter-title">Impact-Y</span>
+                            <span class="meter-value" id="gy-val">-- G</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telemetry 2: ML Scoring -->
+                <div class="grid-item glass-panel ai-panel">
+                    <h2>AI Risk Engine</h2>
+                    <div class="ai-score" id="risk-container">
+                        <span>Predictive Failure Risk</span>
+                        <h3 id="risk-score">CALCULATING...</h3>
+                    </div>
+                    <div class="ai-score" id="severe-container">
+                        <span>Accident Severity Classification</span>
+                        <h3 id="severe-score">CALCULATING...</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Hidden Emergency Overlay -->
+        <div id="sos-overlay" class="sos-overlay hidden">
+            <div class="sos-modal">
+                <h1>CRITICAL IMPACT DETECTED!</h1>
+                <p>Automated Emergency Rescue Dispatch Initiated.</p>
+                
+                <div class="countdown-circle">
+                    <h2 id="countdown">10</h2>
+                </div>
+                
+                <p>Seconds until GPS and Severe Telemetry Data are broadcast to authorities.</p>
+                
+                <button id="cancel-sos-btn" class="cancel-btn">CANCEL FALSE ALARM</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
